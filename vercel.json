@@ -1,0 +1,184 @@
+{
+  "rewrites": [
+    {
+      "source": "/kontakt",
+      "destination": "/kontakt/index.html"
+    },
+    {
+      "source": "/kontakt/",
+      "destination": "/kontakt/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/balicky/vse-v-jednom",
+      "destination": "/balicky/vse-v-jednom/index.html"
+    },
+    {
+      "source": "/balicky/vse-v-jednom/",
+      "destination": "/balicky/vse-v-jednom/index.html"
+    },
+    {
+      "source": "/vse-v-jednom",
+      "destination": "/vse-v-jednom/index.html"
+    },
+    {
+      "source": "/vse-v-jednom/",
+      "destination": "/vse-v-jednom/index.html"
+    },
+    {
+      "source": "/balicky/naloz-vseho-v-jednom",
+      "destination": "/balicky/naloz-vseho-v-jednom/index.html"
+    },
+    {
+      "source": "/balicky/naloz-vseho-v-jednom/",
+      "destination": "/balicky/naloz-vseho-v-jednom/index.html"
+    },
+    {
+      "source": "/naloz-vseho-v-jednom",
+      "destination": "/naloz-vseho-v-jednom/index.html"
+    },
+    {
+      "source": "/naloz-vseho-v-jednom/",
+      "destination": "/naloz-vseho-v-jednom/index.html"
+    },
+    {
+      "source": "/balicky/sada-vsech-balicku",
+      "destination": "/balicky/sada-vsech-balicku/index.html"
+    },
+    {
+      "source": "/balicky/sada-vsech-balicku/",
+      "destination": "/balicky/sada-vsech-balicku/index.html"
+    },
+    {
+      "source": "/balicky/metodika",
+      "destination": "/balicky/metodika/index.html"
+    },
+    {
+      "source": "/balicky/metodika/",
+      "destination": "/balicky/metodika/index.html"
+    },
+    {
+      "source": "/metodika",
+      "destination": "/metodika/index.html"
+    },
+    {
+      "source": "/metodika/",
+      "destination": "/metodika/index.html"
+    },
+    {
+      "source": "/balicky/metodika-pro-line-a-dalkare",
+      "destination": "/balicky/metodika-pro-line-a-dalkare/index.html"
+    },
+    {
+      "source": "/balicky/metodika-pro-line-a-dalkare/",
+      "destination": "/balicky/metodika-pro-line-a-dalkare/index.html"
+    },
+    {
+      "source": "/metodika-pro-line-a-dalkare",
+      "destination": "/metodika-pro-line-a-dalkare/index.html"
+    },
+    {
+      "source": "/metodika-pro-line-a-dalkare/",
+      "destination": "/metodika-pro-line-a-dalkare/index.html"
+    },
+    {
+      "source": "/balicky/metodika-vyzkumu",
+      "destination": "/balicky/metodika-vyzkumu/index.html"
+    },
+    {
+      "source": "/balicky/metodika-vyzkumu/",
+      "destination": "/balicky/metodika-vyzkumu/index.html"
+    },
+    {
+      "source": "/balicky/teorie",
+      "destination": "/balicky/teorie/index.html"
+    },
+    {
+      "source": "/balicky/teorie/",
+      "destination": "/balicky/teorie/index.html"
+    },
+    {
+      "source": "/teorie",
+      "destination": "/teorie/index.html"
+    },
+    {
+      "source": "/teorie/",
+      "destination": "/teorie/index.html"
+    },
+    {
+      "source": "/balicky/teorie-za-2-hodiny",
+      "destination": "/balicky/teorie-za-2-hodiny/index.html"
+    },
+    {
+      "source": "/balicky/teorie-za-2-hodiny/",
+      "destination": "/balicky/teorie-za-2-hodiny/index.html"
+    },
+    {
+      "source": "/teorie-za-2-hodiny",
+      "destination": "/teorie-za-2-hodiny/index.html"
+    },
+    {
+      "source": "/teorie-za-2-hodiny/",
+      "destination": "/teorie-za-2-hodiny/index.html"
+    },
+    {
+      "source": "/balicky/teorie-na-pohodu",
+      "destination": "/balicky/teorie-na-pohodu/index.html"
+    },
+    {
+      "source": "/balicky/teorie-na-pohodu/",
+      "destination": "/balicky/teorie-na-pohodu/index.html"
+    },
+    {
+      "source": "/balicky/ai",
+      "destination": "/balicky/ai/index.html"
+    },
+    {
+      "source": "/balicky/ai/",
+      "destination": "/balicky/ai/index.html"
+    },
+    {
+      "source": "/ai",
+      "destination": "/ai/index.html"
+    },
+    {
+      "source": "/ai/",
+      "destination": "/ai/index.html"
+    },
+    {
+      "source": "/balicky/pis-s-ai-text-jako-clovek",
+      "destination": "/balicky/pis-s-ai-text-jako-clovek/index.html"
+    },
+    {
+      "source": "/balicky/pis-s-ai-text-jako-clovek/",
+      "destination": "/balicky/pis-s-ai-text-jako-clovek/index.html"
+    },
+    {
+      "source": "/pis-s-ai-text-jako-clovek",
+      "destination": "/pis-s-ai-text-jako-clovek/index.html"
+    },
+    {
+      "source": "/pis-s-ai-text-jako-clovek/",
+      "destination": "/pis-s-ai-text-jako-clovek/index.html"
+    },
+    {
+      "source": "/balicky/ai-text",
+      "destination": "/balicky/ai-text/index.html"
+    },
+    {
+      "source": "/balicky/ai-text/",
+      "destination": "/balicky/ai-text/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piš s AI text jako člověk | VŠ efektivně</title>
+  <meta name="description" content="Praktický balíček, který ukáže, jak používat AI tak, aby text nepůsobil strojově a dal se hned použít ve školní práci." />
+  <style>
+    :root {
+      --font-ui: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+      --text: #081226;
+      --body: #334155;
+      --muted: #64748b;
+      --blue: #0b63ce;
+      --blue2: #155dfc;
+      --cyan: #20c7d9;
+      --violet: #7c3aed;
+      --green: #10b981;
+      --pink: #e74988;
+      --orange: #f59e0b;
+      --surface: #ffffff;
+      --soft: #f6fbff;
+      --border: rgba(15, 23, 42, .08);
+      --shadow: 0 18px 48px rgba(15, 23, 42, .10);
+      --shadow-soft: 0 10px 26px rgba(15, 23, 42, .07);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(219, 234, 254, .75), transparent 32rem),
+        radial-gradient(circle at 90% 8%, rgba(207, 250, 254, .55), transparent 34rem),
+        linear-gradient(180deg, #fbfdff 0%, #ffffff 46%, #f8fbff 100%);
+      line-height: 1.42;
+      letter-spacing: -0.006em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(15, 23, 42, .08);
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .nav a {
+      position: relative;
+      color: #0f172a;
+      opacity: .92;
+      transition: color .18s ease;
+    }
+    .nav a:hover,
+    .nav a.active { color: var(--blue); }
+    .nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -19px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--blue);
+    }
+    .cart-link {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      transition: background .18s ease;
+    }
+    .cart-link:hover { background: #eff6ff; }
+
+    .page {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      border: 1px solid rgba(191, 219, 254, .85);
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 87% 12%, rgba(125, 211, 252, .38), transparent 29rem),
+        radial-gradient(circle at 70% 68%, rgba(219, 234, 254, .72), transparent 25rem),
+        linear-gradient(135deg, #ffffff 0%, #f5fbff 47%, #e9f7ff 100%);
+      box-shadow: 0 26px 70px rgba(15, 23, 42, .08);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -32% -8%;
+      height: 48%;
+      border-radius: 50% 50% 0 0;
+      background:
+        radial-gradient(circle at 42% 40%, rgba(255,255,255,.86), transparent 40%),
+        linear-gradient(90deg, rgba(239,246,255,.92), rgba(224,242,254,.78), rgba(238,242,255,.65));
+      transform: rotate(-2.2deg);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 16%;
+      top: -18%;
+      width: 44rem;
+      height: 44rem;
+      border-radius: 50%;
+      border: 1px solid rgba(147, 197, 253, .32);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 22px;
+      padding: 58px 60px 44px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 18px;
+      border: 1px solid rgba(59, 130, 246, .18);
+      border-radius: 999px;
+      background: rgba(219, 234, 254, .85);
+      color: #0b63ce;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 22px rgba(59, 130, 246, .08);
+    }
+    h1 {
+      margin: 22px 0 0;
+      max-width: 670px;
+      color: #081226;
+      font-size: clamp(46px, 6.1vw, 74px);
+      line-height: .98;
+      font-weight: 600;
+      letter-spacing: -0.055em;
+    }
+    .lead {
+      margin: 22px 0 0;
+      max-width: 620px;
+      color: #26364f;
+      font-size: clamp(18px, 1.9vw, 22px);
+      line-height: 1.33;
+      font-weight: 450;
+      letter-spacing: -0.018em;
+    }
+    .support {
+      margin: 22px 0 0;
+      max-width: 620px;
+      color: #405168;
+      font-size: 17px;
+      line-height: 1.43;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-top: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 0 30px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.012em;
+      border: 1px solid transparent;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0b63ce, #155dfc);
+      color: #fff;
+      box-shadow: 0 16px 34px rgba(21, 93, 252, .24);
+    }
+    .btn-secondary {
+      color: #0b63ce;
+      background: rgba(255,255,255,.72);
+      border-color: rgba(11, 99, 206, .42);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, .05);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 440px;
+      isolation: isolate;
+    }
+    .visual-orb {
+      position: absolute;
+      inset: 8px 0 0 3%;
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 76% 18%, rgba(255,255,255,.96), transparent 11rem),
+        radial-gradient(circle at 46% 57%, rgba(56, 189, 248, .2), transparent 15rem),
+        linear-gradient(135deg, rgba(224,242,254,.75), rgba(219,234,254,.38));
+      opacity: .92;
+      clip-path: ellipse(55% 47% at 58% 52%);
+      z-index: -2;
+    }
+    .circuit {
+      position: absolute;
+      inset: 12px 16px 0 8px;
+      opacity: .58;
+      z-index: -1;
+    }
+    .person {
+      position: absolute;
+      right: 72px;
+      bottom: 8px;
+      width: 245px;
+      height: 320px;
+    }
+    .head {
+      position: absolute;
+      right: 86px;
+      top: 34px;
+      width: 88px;
+      height: 110px;
+      border-radius: 50% 48% 46% 44%;
+      background: linear-gradient(135deg, #dbeafe, #7dd3fc 70%);
+      box-shadow: inset -16px -18px 28px rgba(8, 18, 38, .08);
+    }
+    .hair {
+      position: absolute;
+      right: 82px;
+      top: 14px;
+      width: 102px;
+      height: 72px;
+      border-radius: 60% 44% 46% 30%;
+      background: #12407e;
+      transform: rotate(-10deg);
+    }
+    .body {
+      position: absolute;
+      right: 42px;
+      bottom: 18px;
+      width: 150px;
+      height: 206px;
+      border-radius: 80px 36px 22px 22px;
+      background: linear-gradient(135deg, #0b63ce, #1d4ed8 70%);
+      box-shadow: 0 28px 56px rgba(15, 23, 42, .16);
+    }
+    .laptop {
+      position: absolute;
+      right: 172px;
+      bottom: 38px;
+      width: 250px;
+      height: 160px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(59,130,246,.28);
+      box-shadow: 0 22px 55px rgba(15,23,42,.13);
+      transform: perspective(600px) rotateY(10deg) rotateX(2deg);
+    }
+    .laptop::before {
+      content: "A";
+      position: absolute;
+      left: 28px;
+      top: 24px;
+      color: var(--blue);
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .laptop .line { position: absolute; left: 62px; height: 7px; border-radius: 99px; background: #bfdbfe; }
+    .laptop .l1 { top: 32px; width: 130px; }
+    .laptop .l2 { top: 54px; width: 160px; }
+    .laptop .l3 { top: 76px; width: 120px; }
+    .laptop .l4 { top: 98px; width: 172px; }
+    .laptop-base {
+      position: absolute;
+      right: 156px;
+      bottom: 18px;
+      width: 292px;
+      height: 24px;
+      border-radius: 7px 7px 18px 18px;
+      background: linear-gradient(180deg, #dbeafe, #93c5fd);
+      transform: skewX(-12deg);
+      box-shadow: 0 16px 34px rgba(15,23,42,.12);
+    }
+    .floating-card {
+      position: absolute;
+      min-width: 144px;
+      padding: 17px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(59,130,246,.22);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, .08);
+      backdrop-filter: blur(14px);
+    }
+    .floating-card strong {
+      display: block;
+      color: #0b4aa2;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+    .floating-card span {
+      display: block;
+      height: 6px;
+      width: 100%;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: #bfdbfe;
+    }
+    .card-prompt { left: 20px; top: 48px; }
+    .card-style { left: 238px; top: 82px; min-width: 126px; }
+    .card-paragraph { left: 18px; top: 202px; min-width: 160px; }
+    .card-doc {
+      right: 8px;
+      top: 28px;
+      width: 108px;
+      height: 154px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(59,130,246,.20);
+      box-shadow: 0 18px 38px rgba(15,23,42,.08);
+    }
+    .card-doc::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 18px;
+      width: 72px;
+      height: 7px;
+      border-radius: 999px;
+      background: #93c5fd;
+      box-shadow: 0 24px 0 #bfdbfe, 0 48px 0 #bfdbfe, 0 72px 0 #dbeafe;
+    }
+    .chat {
+      position: absolute;
+      left: 320px;
+      top: 206px;
+      width: 84px;
+      height: 60px;
+      border-radius: 26px 26px 26px 8px;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      box-shadow: 0 18px 34px rgba(37, 99, 235, .18);
+    }
+    .chat::before {
+      content: "•••";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 22px;
+      letter-spacing: 4px;
+      transform: translateX(2px);
+    }
+    .brain {
+      position: absolute;
+      right: 158px;
+      top: 20px;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #e0f2fe;
+      background: radial-gradient(circle, rgba(14,165,233,.55), rgba(125,211,252,.05));
+      box-shadow: 0 0 60px rgba(56,189,248,.22);
+    }
+    .plant {
+      position: absolute;
+      left: 76px;
+      bottom: 38px;
+      width: 82px;
+      height: 112px;
+      opacity: .9;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin: 46px 0 22px;
+      text-align: center;
+    }
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      width: 112px;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #cbd5e1);
+    }
+    .section-title::after { background: linear-gradient(90deg, #cbd5e1, transparent); }
+    .section-title h2 {
+      margin: 0;
+      color: #081226;
+      font-size: clamp(30px, 3.4vw, 42px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .content-card {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 18px;
+      min-height: 134px;
+      padding: 24px 24px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(15,23,42,.07);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(14px);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .content-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(15,23,42,.11);
+    }
+    .icon-tile {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(15,23,42,.12);
+    }
+    .i-blue { background: linear-gradient(135deg, #60a5fa, #155dfc); }
+    .i-green { background: linear-gradient(135deg, #86efac, #10b981); }
+    .i-violet { background: linear-gradient(135deg, #c084fc, #7c3aed); }
+    .i-orange { background: linear-gradient(135deg, #fbbf24, #f97316); }
+    .i-cyan { background: linear-gradient(135deg, #67e8f9, #0891b2); }
+    .i-pink { background: linear-gradient(135deg, #f9a8d4, #db2777); }
+    .content-card h3 {
+      margin: 0 0 8px;
+      color: #0f172a;
+      font-size: 17px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .content-card p {
+      margin: 0;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.38;
+    }
+
+    .benefits {
+      position: relative;
+      margin-top: 30px;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(191, 219, 254, .65);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(219,234,254,.9), transparent 22rem),
+        radial-gradient(circle at 83% 25%, rgba(204,251,241,.55), transparent 24rem),
+        linear-gradient(135deg, #eff6ff, #ffffff 56%, #eff6ff);
+      box-shadow: var(--shadow-soft);
+      padding: 26px 36px 30px;
+    }
+    .benefit-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+    .benefit-title::before,
+    .benefit-title::after {
+      content: "";
+      width: 190px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100,116,139,.45));
+    }
+    .benefit-title::after { background: linear-gradient(90deg, rgba(100,116,139,.45), transparent); }
+    .benefit-title h2 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .benefit {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 30px;
+    }
+    .benefit + .benefit {
+      border-left: 1px solid rgba(100,116,139,.24);
+    }
+    .benefit .circle {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(219,234,254,.84);
+      color: #0b63ce;
+    }
+    .benefit:nth-child(2) .circle { background: rgba(209,250,229,.9); color: #059669; }
+    .benefit:nth-child(3) .circle { background: rgba(237,233,254,.95); color: #7c3aed; }
+    .benefit h3 {
+      margin: 0;
+      color: #0f172a;
+      font-size: 19px;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+    .benefit p {
+      margin: 6px 0 0;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .final-strip {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 20px;
+    }
+    .panel {
+      padding: 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(15,23,42,.08);
+      background: rgba(255,255,255,.88);
+      box-shadow: var(--shadow-soft);
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+    }
+    .check-list {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .check-list li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: #334155;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+    .check {
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      color: #fff;
+      transform: translateY(1px);
+    }
+
+    footer {
+      margin-top: 34px;
+      color: #64748b;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    svg { display: block; }
+
+    @media (max-width: 980px) {
+      .nav { gap: 18px; font-size: 14px; }
+      .hero-grid { grid-template-columns: 1fr; padding: 44px 32px 36px; }
+      .hero-visual { min-height: 360px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .benefit-grid { grid-template-columns: 1fr; }
+      .benefit + .benefit { border-left: 0; border-top: 1px solid rgba(100,116,139,.18); }
+      .final-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 12px 16px; }
+      .brand img { height: 38px; }
+      .nav a:not(.cart-link) { display: none; }
+      .page { padding: 16px 14px 36px; }
+      .hero { border-radius: 24px; }
+      .hero-grid { padding: 34px 22px 28px; }
+      h1 { font-size: 44px; }
+      .lead { font-size: 18px; }
+      .cta-row { align-items: stretch; }
+      .btn { width: 100%; }
+      .hero-visual { min-height: 330px; transform: scale(.78); transform-origin: center top; margin-bottom: -70px; }
+      .section-title::before, .section-title::after, .benefit-title::before, .benefit-title::after { display: none; }
+      .content-card { grid-template-columns: 58px 1fr; padding: 20px; }
+      .icon-tile { width: 54px; height: 54px; border-radius: 14px; }
+    }
+  </style>
+
+<style id="vs-typography-polish-v1">
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    letter-spacing: -0.012em;
+  }
+
+  main p,
+  section p,
+  article p,
+  aside p,
+  .lead,
+  .support,
+  .homecard-v2__text {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: clamp(0.95rem, 0.98vw, 1.035rem) !important;
+    line-height: 1.43 !important;
+    letter-spacing: -0.018em !important;
+    font-weight: 400 !important;
+  }
+
+  main li,
+  section li,
+  article li,
+  aside li {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: clamp(0.95rem, 0.98vw, 1.03rem) !important;
+    line-height: 1.42 !important;
+    letter-spacing: -0.016em !important;
+  }
+
+  main h1,
+  main h2,
+  main h3,
+  section h1,
+  section h2,
+  section h3,
+  article h1,
+  article h2,
+  article h3 {
+    font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    letter-spacing: -0.048em;
+  }
+
+  .homecard-v2__title,
+  article h3 {
+    font-weight: 650 !important;
+    line-height: 1.08 !important;
+  }
+
+  .homecard-v2__text {
+    margin-top: 0.88rem !important;
+  }
+
+  .homecard-v2__body {
+    padding-top: 1.55rem !important;
+  }
+
+  @media (max-width: 680px) {
+    main p,
+    section p,
+    article p,
+    aside p,
+    .lead,
+    .support,
+    .homecard-v2__text {
+      font-size: 0.95rem !important;
+      line-height: 1.42 !important;
+    }
+  }
+</style>
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="VŠ efektivně">
+        <img src="/logo-drone.png" alt="VŠ efektivně" />
+      </a>
+      <nav class="nav" aria-label="Hlavní navigace">
+        <a href="/">Domů</a>
+        <a href="/balicky" class="active">Balíčky</a>
+        <a href="/o-autorovi">O autorovi</a>
+        <a href="/kontakt">Kontakt</a>
+        <a href="#kosik" class="cart-link" aria-label="Košík">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" id="nahoru">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Balíček pro studenty</span>
+          <h1>Piš s AI text jako člověk</h1>
+          <p class="lead">Praktický balíček, který ukáže, jak používat AI tak, aby text nepůsobil strojově, byl použitelný pro školní práci a dal se hned aplikovat v praxi.</p>
+          <p class="support">Všechno je vysvětlené úplně jednoduše a použitelně. Žádná těžká teorie. Jen konkrétní postupy, které můžete ihned využít při psaní teoretické i praktické části.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#kosik">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+              Přidat do košíku
+            </a>
+            <a class="btn btn-secondary" href="#obsah">Zobrazit obsah</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orb"></div>
+          <svg class="circuit" viewBox="0 0 620 420" fill="none">
+            <path d="M90 45h70l30 30h80" stroke="#93c5fd" stroke-width="2" opacity=".75"/>
+            <path d="M338 42h102l34 34h60" stroke="#7dd3fc" stroke-width="2" opacity=".75"/>
+            <path d="M210 150h72l24-26h56" stroke="#bfdbfe" stroke-width="2" opacity=".75"/>
+            <path d="M420 238h80l30 34h52" stroke="#93c5fd" stroke-width="2" opacity=".65"/>
+            <circle cx="160" cy="45" r="5" fill="#7dd3fc"/><circle cx="270" cy="75" r="5" fill="#bfdbfe"/>
+            <circle cx="440" cy="42" r="5" fill="#7dd3fc"/><circle cx="534" cy="76" r="5" fill="#bfdbfe"/>
+            <circle cx="362" cy="124" r="5" fill="#93c5fd"/><circle cx="582" cy="272" r="5" fill="#bfdbfe"/>
+          </svg>
+
+          <div class="floating-card card-prompt"><strong>Prompt</strong><span></span><span style="width: 76%"></span><span style="width: 58%"></span></div>
+          <div class="floating-card card-style"><strong>Styl</strong><span></span><span style="width: 70%"></span></div>
+          <div class="floating-card card-paragraph"><strong>Odstavec</strong><span></span><span style="width: 82%"></span><span style="width: 62%"></span></div>
+          <div class="card-doc"></div>
+          <div class="chat"></div>
+          <div class="brain">
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 31a7 7 0 0 1-5-12 8 8 0 0 1 15-4 8 8 0 0 1 10 12 7 7 0 0 1-6 10"/><path d="M20 16v19M28 14v21M16 25h8M24 21h8M24 30h10"/></svg>
+          </div>
+          <div class="plant">
+            <svg viewBox="0 0 82 112" fill="none"><path d="M39 55c-21-18-24-38-18-48 16 8 23 23 18 48Z" fill="#93c5fd"/><path d="M43 61c8-28 24-42 37-39-2 20-14 34-37 39Z" fill="#60a5fa"/><path d="M39 62C24 39 9 32 0 37c7 18 18 25 39 25Z" fill="#bfdbfe"/><rect x="24" y="62" width="36" height="36" rx="8" fill="#dbeafe"/><path d="M31 98h22" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="laptop"><span class="line l1"></span><span class="line l2"></span><span class="line l3"></span><span class="line l4"></span></div>
+          <div class="laptop-base"></div>
+          <div class="person"><div class="hair"></div><div class="head"></div><div class="body"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="obsah">
+      <div class="section-title"><h2>Co v balíčku najdete</h2></div>
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="icon-tile i-blue"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></div>
+          <div>
+            <h3>1. Jak AI píše a proč to poznáme</h3>
+            <p>Typické chyby promptů, šablonovitost textu a nejčastější znaky, podle kterých je AI text snadno rozpoznatelný.</p>
+          </div>
+        </article>
+        <article class="content-card">
+          <div class="icon-tile i-green"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></div>
+          <div>
+            <h3>2. Styl autora a personalizace</h3>
+            <p>Jak nastavit styl, pracovat se vzorem autora, udělat jednoduchou stylistickou analýzu a získat přirozenější text.</p>
+          </div>
+        </article>
+        <article class="content-card">
+          <div class="icon-tile i-violet"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7 18.3 18.3"/></svg></div>
+          <div>
+            <h3>3. Zakázané AI fráze a hutnější odstavce</h3>
+            <p>Které fráze působí uměle, jak se jich zbavit a jak psát hustší, přirozenější a méně vatové odstavce.</p>
+          </div>
+        </article>
+        <article class="content-card">
+          <div class="icon-tile i-orange"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h5"/></svg></div>
+          <div>
+            <h3>4. Práce se zdroji</h3>
+            <p>Jak používat zdroje opatrněji, lépe parafrázovat, nepřepisovat bezmyšlenkovitě a držet text u reality.</p>
+          </div>
+        </article>
+        <article class="content-card">
+          <div class="icon-tile i-cyan"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="12" width="3" height="4" rx="1"/><rect x="12" y="9" width="3" height="7" rx="1"/><rect x="17" y="6" width="3" height="10" rx="1"/><path d="m6 9 4 2 4-5 5 2"/></svg></div>
+          <div>
+            <h3>5. Teoretická a praktická část s AI</h3>
+            <p>Osnova teoretické části, návrh hlavních kapitol, výběr výzkumné metody, dotazník, rozhovor a výzkumné otázky s AI.</p>
+          </div>
+        </article>
+        <article class="content-card">
+          <div class="icon-tile i-pink"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div>
+          <div>
+            <h3>6. Ukázkové prompty</h3>
+            <p>Hotové a srozumitelné prompty, které můžete rovnou upravit a použít ve vlastní práci.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="benefit-title"><h2>Proč je balíček užitečný</h2></div>
+      <div class="benefit-grid">
+        <article class="benefit">
+          <div class="circle"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div><h3>Jednoduše</h3><p>Bez složitých pouček a bez zbytečné omáčky.</p></div>
+        </article>
+        <article class="benefit">
+          <div class="circle"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m16 8 4-4M20 4v5M20 4h-5"/></svg></div>
+          <div><h3>Použitelně</h3><p>Každý krok má jít rovnou použít v dokumentu.</p></div>
+        </article>
+        <article class="benefit">
+          <div class="circle"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
+          <div><h3>Lidsky</h3><p>Cílem je text, který působí přirozeně a obhajitelně.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-strip">
+      <div class="panel">
+        <h2>Co si z balíčku odnesete</h2>
+        <ul class="check-list">
+          <li><span class="check">✓</span><span>Lepší nastavení AI pro vlastní styl psaní.</span></li>
+          <li><span class="check">✓</span><span>Postupy pro teoretickou i praktickou část práce.</span></li>
+          <li><span class="check">✓</span><span>Prompty, které nejsou obecné a dají se rovnou použít.</span></li>
+        </ul>
+      </div>
+      <div class="panel" id="kosik">
+        <h2>Balíček: Piš s AI text jako člověk</h2>
+        <p style="margin: 0 0 18px; color: #475569; line-height: 1.4;">Jednoduchý, použitelný a praktický návod pro studenty, kteří chtějí AI využít chytře, poctivě a bez robotického textu.</p>
+        <a class="btn btn-primary" href="#">Přidat do košíku</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© VŠ efektivně. Praktické balíčky pro závěrečné práce a studium.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metodika pro líné a dálkaře | VŠ efektivně</title>
+  <meta name="description" content="Praktický balíček pro rychlé a srozumitelné zvládnutí metodiky výzkumu." />
+  <style>
+    :root {
+      --font-ui: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+      --ink: #071326;
+      --body: #334155;
+      --muted: #64748b;
+      --blue: #0b63ce;
+      --teal: #14b8a6;
+      --violet: #7c3aed;
+      --amber: #f59e0b;
+      --border: rgba(15, 23, 42, .08);
+      --shadow-soft: 0 12px 30px rgba(15, 23, 42, .07);
+      --radius-xl: 32px;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% -4%, rgba(219, 234, 254, .9), transparent 34rem),
+        radial-gradient(circle at 92% 6%, rgba(204, 251, 241, .62), transparent 30rem),
+        linear-gradient(180deg, #fbfdff 0%, #ffffff 45%, #f7fbff 100%);
+      line-height: 1.4;
+      letter-spacing: -0.006em;
+    }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto; padding: 15px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand img { height: 44px; width: auto; display: block; }
+    .nav { display: flex; align-items: center; gap: 34px; color: #0f172a; font-size: 15px; font-weight: 600; }
+    .nav a { position: relative; opacity: .92; transition: color .18s ease, background .18s ease; }
+    .nav a:hover, .nav a.active { color: var(--blue); }
+    .nav a.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -19px; height: 3px;
+      border-radius: 999px; background: var(--blue);
+    }
+    .cart-link { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; }
+    .cart-link:hover { background: #eff6ff; }
+
+    .page { max-width: 1320px; margin: 0 auto; padding: 26px 24px 56px; }
+
+    .hero {
+      position: relative; overflow: hidden; min-height: 620px;
+      border: 1px solid rgba(191, 219, 254, .85);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 78% 18%, rgba(45, 212, 191, .30), transparent 27rem),
+        radial-gradient(circle at 18% 20%, rgba(255,255,255,.98), transparent 20rem),
+        linear-gradient(135deg, #ffffff 0%, #f3faff 48%, #eaf7ff 100%);
+      box-shadow: 0 26px 74px rgba(15,23,42,.08);
+    }
+    .hero::before {
+      content: ""; position: absolute; right: -12%; top: -28%; width: 52rem; height: 52rem;
+      border-radius: 50%; border: 1px solid rgba(59, 130, 246, .22);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto -10% -32% -10%; height: 48%;
+      background:
+        radial-gradient(circle at 42% 28%, rgba(255,255,255,.85), transparent 32%),
+        linear-gradient(92deg, rgba(240,253,250,.85), rgba(239,246,255,.80), rgba(238,242,255,.60));
+      border-radius: 58% 58% 0 0; transform: rotate(-1.5deg);
+    }
+    .hero-grid {
+      position: relative; z-index: 2; display: grid; grid-template-columns: .93fr 1.07fr;
+      align-items: center; gap: 26px; min-height: 620px; padding: 58px 58px 50px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 9px 18px; border-radius: 999px;
+      border: 1px solid rgba(20, 184, 166, .18);
+      background: rgba(204, 251, 241, .74);
+      color: #0f766e; font-size: 14px; font-weight: 750;
+      box-shadow: 0 8px 22px rgba(20,184,166,.08);
+    }
+    h1 {
+      max-width: 660px; margin: 22px 0 0; color: #071326;
+      font-size: clamp(46px, 6vw, 76px); line-height: .98;
+      letter-spacing: -0.058em; font-weight: 600;
+    }
+    .lead {
+      max-width: 620px; margin: 22px 0 0; color: #26364f;
+      font-size: clamp(18px, 1.74vw, 22px); line-height: 1.34;
+      font-weight: 450; letter-spacing: -0.018em;
+    }
+    .support { max-width: 620px; margin: 22px 0 0; color: #475569; font-size: 17px; line-height: 1.42; }
+    .price-row { display: flex; align-items: baseline; gap: 14px; margin-top: 26px; }
+    .price { font-size: 44px; line-height: 1; font-weight: 700; color: #0f766e; letter-spacing: -0.045em; }
+    .price-note { color: #64748b; font-size: 15px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 26px; }
+    .btn {
+      min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 0 30px; border-radius: 12px; border: 1px solid transparent;
+      font-size: 17px; font-weight: 700; letter-spacing: -0.012em;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      color: #fff; background: linear-gradient(135deg, #0f766e, #0b63ce);
+      box-shadow: 0 16px 34px rgba(15, 118, 110, .23);
+    }
+    .btn-secondary {
+      color: #0f766e; background: rgba(255,255,255,.75);
+      border-color: rgba(15,118,110,.30);
+      box-shadow: 0 8px 22px rgba(15,23,42,.06);
+    }
+
+    .hero-visual { position: relative; min-height: 470px; isolation: isolate; }
+    .visual-backdrop {
+      position: absolute; inset: 6px 0 6px 16px; border-radius: 44px;
+      background:
+        radial-gradient(circle at 28% 18%, rgba(255,255,255,.94), transparent 14rem),
+        radial-gradient(circle at 72% 58%, rgba(125,211,252,.30), transparent 20rem),
+        linear-gradient(135deg, rgba(240,253,250,.86), rgba(219,234,254,.54));
+      clip-path: ellipse(58% 48% at 55% 52%); z-index: -4;
+    }
+    .visual-ring {
+      position: absolute; left: 50%; top: 50%; width: 560px; height: 380px;
+      transform: translate(-50%, -50%) rotate(-6deg);
+      border: 1px solid rgba(14,165,233,.30); border-radius: 50%; z-index: -3;
+    }
+    .visual-ring.r2 { width: 690px; height: 470px; transform: translate(-50%, -50%) rotate(7deg); border-color: rgba(20,184,166,.22); }
+    .method-map { position: absolute; left: 50%; top: 50%; width: 435px; height: 320px; transform: translate(-50%, -50%); }
+    .center-node {
+      position: absolute; left: 50%; top: 50%; width: 190px; min-height: 150px; transform: translate(-50%, -50%);
+      border-radius: 32px;
+      background: radial-gradient(circle at 28% 18%, rgba(255,255,255,.26), transparent 34%), linear-gradient(135deg, #0f766e, #0b63ce);
+      color: white; display: grid; place-items: center; text-align: center;
+      box-shadow: 0 26px 62px rgba(15,118,110,.26); padding: 22px; z-index: 6;
+    }
+    .center-node strong { font-size: 28px; line-height: 1.02; letter-spacing: -0.045em; }
+    .center-node span { margin-top: 8px; display: block; color: #dffcff; font-size: 13px; line-height: 1.2; font-weight: 650; }
+    .connector { position: absolute; left: 50%; top: 50%; width: 280px; height: 2px; background: linear-gradient(90deg, transparent, rgba(59,130,246,.65), transparent); transform-origin: center; z-index: 1; }
+    .c1 { transform: translate(-50%, -50%) rotate(0deg); }
+    .c2 { transform: translate(-50%, -50%) rotate(55deg); }
+    .c3 { transform: translate(-50%, -50%) rotate(112deg); }
+    .node {
+      position: absolute; width: 150px; min-height: 118px; border-radius: 24px;
+      background: rgba(255,255,255,.86); border: 1px solid rgba(59,130,246,.18);
+      box-shadow: 0 20px 44px rgba(15,23,42,.09); backdrop-filter: blur(16px); padding: 18px; z-index: 5;
+    }
+    .node .icon { width: 34px; height: 34px; margin-bottom: 14px; }
+    .node h3 { margin: 0; color: #071326; font-size: 16px; line-height: 1.12; font-weight: 750; letter-spacing: -0.025em; }
+    .node p { margin: 7px 0 0; color: #64748b; font-size: 12.5px; line-height: 1.25; }
+    .node.topic { left: 0; top: 18px; transform: rotate(-5deg); }
+    .node.problem { right: 0; top: 22px; transform: rotate(5deg); }
+    .node.questions { left: 18px; bottom: 8px; transform: rotate(3deg); }
+    .node.goal { right: 20px; bottom: 6px; transform: rotate(-4deg); }
+    .topic .icon { color: var(--blue); }
+    .problem .icon { color: var(--violet); }
+    .questions .icon { color: var(--teal); }
+    .goal .icon { color: var(--amber); }
+    .doc-stack { position: absolute; right: 18px; bottom: 24px; width: 210px; height: 150px; z-index: 0; opacity: .8; }
+    .doc { position: absolute; width: 150px; height: 116px; border-radius: 18px; background: rgba(255,255,255,.72); border: 1px solid rgba(59,130,246,.14); box-shadow: 0 16px 30px rgba(15,23,42,.07); }
+    .doc::before { content: ""; position: absolute; left: 18px; top: 22px; width: 96px; height: 7px; border-radius: 999px; background: #bfdbfe; box-shadow: 0 24px 0 #dbeafe, 0 48px 0 #e0f2fe; }
+    .d1 { right: 28px; bottom: 0; transform: rotate(-7deg); }
+    .d2 { right: 0; bottom: 20px; transform: rotate(8deg); }
+    .d3 { right: 58px; bottom: 38px; transform: rotate(2deg); }
+
+    .audience-shell { margin-top: 34px; display: grid; grid-template-columns: .78fr 1.22fr; gap: 22px; align-items: stretch; }
+    .who-panel {
+      position: relative; overflow: hidden; min-height: 500px; border-radius: 30px;
+      background: radial-gradient(circle at 18% 18%, rgba(45,212,191,.42), transparent 17rem),
+                  radial-gradient(circle at 76% 82%, rgba(37,99,235,.34), transparent 18rem),
+                  linear-gradient(145deg, #061324, #0c2647 48%, #0f4d5b);
+      color: white; padding: 34px; box-shadow: 0 28px 70px rgba(15,23,42,.18);
+    }
+    .who-panel::after { content: ""; position: absolute; right: -9rem; top: -6rem; width: 23rem; height: 23rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); }
+    .who-panel h2 { margin: 0; max-width: 430px; font-size: 42px; line-height: 1.04; font-weight: 600; letter-spacing: -0.05em; }
+    .who-panel p { margin: 18px 0 0; max-width: 420px; color: #dffcff; font-size: 17px; line-height: 1.42; }
+    .who-list { display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .who-list li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; color: #effcff; font-size: 16px; line-height: 1.34; font-weight: 520; }
+    .check { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 999px; background: rgba(125,211,252,.18); color: #7dd3fc; transform: translateY(1px); }
+
+    .method-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .method-card {
+      position: relative; overflow: hidden; min-height: 236px; border-radius: 26px;
+      border: 1px solid rgba(15,23,42,.08); background: rgba(255,255,255,.92);
+      padding: 28px; box-shadow: var(--shadow-soft);
+    }
+    .method-card::after { content: ""; position: absolute; right: -48px; top: -58px; width: 152px; height: 152px; border-radius: 50%; background: rgba(219,234,254,.62); }
+    .method-card .mini-icon { position: relative; z-index: 2; width: 42px; height: 42px; color: var(--blue); margin-bottom: 28px; }
+    .method-card:nth-child(2) .mini-icon { color: var(--violet); }
+    .method-card:nth-child(3) .mini-icon { color: var(--teal); }
+    .method-card:nth-child(4) .mini-icon { color: var(--amber); }
+    .method-card h3 { position: relative; z-index: 2; margin: 0; font-size: 24px; font-weight: 650; line-height: 1.1; letter-spacing: -0.035em; }
+    .method-card p { position: relative; z-index: 2; margin: 13px 0 0; color: #475569; font-size: 15.5px; line-height: 1.38; }
+
+    .linkage-section {
+      margin-top: 28px; position: relative; overflow: hidden; border-radius: 30px;
+      border: 1px solid rgba(191,219,254,.68);
+      background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.96) 47%, rgba(238,242,255,.82) 47%, rgba(240,253,250,.60) 100%);
+      box-shadow: var(--shadow-soft); padding: 34px;
+    }
+    .linkage-section::before { content: ""; position: absolute; left: -10%; right: -10%; top: 34%; height: 190px; border-radius: 50%; background: rgba(255,255,255,.78); transform: rotate(-2.2deg); }
+    .linkage-head { position: relative; z-index: 2; display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .linkage-head h2 { margin: 0; max-width: 780px; font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 600; letter-spacing: -0.05em; }
+    .linkage-head p { max-width: 360px; margin: 0; color: #475569; font-size: 16px; line-height: 1.38; }
+    .flow-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .flow-card { min-height: 170px; border-radius: 24px; background: rgba(255,255,255,.90); border: 1px solid rgba(15,23,42,.07); padding: 24px; box-shadow: var(--shadow-soft); }
+    .flow-card .num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; color: white; background: var(--blue); font-size: 14px; font-weight: 800; margin-bottom: 20px; }
+    .flow-card:nth-child(2) .num { background: var(--violet); }
+    .flow-card:nth-child(3) .num { background: var(--teal); }
+    .flow-card:nth-child(4) .num { background: var(--amber); }
+    .flow-card h3 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.12; }
+    .flow-card p { margin: 10px 0 0; color: #475569; font-size: 15px; line-height: 1.36; }
+
+    .finish { margin-top: 28px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; }
+    .principle-panel {
+      border-radius: 28px; border: 1px solid rgba(147,197,253,.50);
+      background: radial-gradient(circle at 88% 20%, rgba(125,211,252,.26), transparent 18rem), linear-gradient(135deg, #ffffff, #f7fbff);
+      box-shadow: var(--shadow-soft); padding: 32px;
+    }
+    .principle-panel h2 { margin: 0; font-size: 32px; line-height: 1.08; font-weight: 600; letter-spacing: -0.045em; }
+    .principle-panel p { margin: 16px 0 0; color: #475569; font-size: 16.5px; line-height: 1.4; }
+    .cart-panel {
+      border-radius: 28px;
+      background: radial-gradient(circle at 82% 16%, rgba(20,184,166,.34), transparent 14rem), linear-gradient(145deg, #061324, #0c2647);
+      color: white; padding: 32px; box-shadow: 0 24px 60px rgba(15,23,42,.18);
+    }
+    .cart-panel h2 { margin: 0; font-size: 30px; line-height: 1.08; font-weight: 600; letter-spacing: -0.04em; }
+    .cart-panel p { margin: 14px 0 24px; color: #dffcff; line-height: 1.42; }
+    .cart-panel .btn-primary { background: linear-gradient(135deg, #0f766e, #0b63ce); }
+
+    footer { margin-top: 34px; color: #64748b; text-align: center; font-size: 14px; }
+
+    @media (max-width: 1060px) {
+      .hero-grid, .audience-shell, .finish { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 430px; }
+      .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .method-cards, .flow-grid { grid-template-columns: 1fr; }
+      .linkage-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 680px) {
+      .header-inner { padding: 12px 16px; }
+      .brand img { height: 38px; }
+      .nav a:not(.cart-link) { display: none; }
+      .page { padding: 16px 14px 38px; }
+      .hero { border-radius: 24px; }
+      .hero-grid { padding: 34px 22px 30px; }
+      h1 { font-size: 43px; }
+      .lead { font-size: 18px; }
+      .cta-row { align-items: stretch; }
+      .btn { width: 100%; }
+      .hero-visual { min-height: 340px; transform: scale(.78); transform-origin: center top; margin-bottom: -78px; }
+      .who-panel, .linkage-section, .principle-panel, .cart-panel { border-radius: 24px; padding: 25px; }
+      .who-panel h2 { font-size: 36px; }
+    }
+  </style>
+
+<style id="vs-typography-polish-v1">
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    letter-spacing: -0.012em;
+  }
+
+  main p,
+  section p,
+  article p,
+  aside p,
+  .lead,
+  .support,
+  .homecard-v2__text {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: clamp(0.95rem, 0.98vw, 1.035rem) !important;
+    line-height: 1.43 !important;
+    letter-spacing: -0.018em !important;
+    font-weight: 400 !important;
+  }
+
+  main li,
+  section li,
+  article li,
+  aside li {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: clamp(0.95rem, 0.98vw, 1.03rem) !important;
+    line-height: 1.42 !important;
+    letter-spacing: -0.016em !important;
+  }
+
+  main h1,
+  main h2,
+  main h3,
+  section h1,
+  section h2,
+  section h3,
+  article h1,
+  article h2,
+  article h3 {
+    font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    letter-spacing: -0.048em;
+  }
+
+  .homecard-v2__title,
+  article h3 {
+    font-weight: 650 !important;
+    line-height: 1.08 !important;
+  }
+
+  .homecard-v2__text {
+    margin-top: 0.88rem !important;
+  }
+
+  .homecard-v2__body {
+    padding-top: 1.55rem !important;
+  }
+
+  @media (max-width: 680px) {
+    main p,
+    section p,
+    article p,
+    aside p,
+    .lead,
+    .support,
+    .homecard-v2__text {
+      font-size: 0.95rem !important;
+      line-height: 1.42 !important;
+    }
+  }
+</style>
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="VŠ efektivně">
+        <img src="/logo-drone.png" alt="VŠ efektivně" />
+      </a>
+      <nav class="nav" aria-label="Hlavní navigace">
+        <a href="/">Domů</a>
+        <a href="/balicky" class="active">Balíčky</a>
+        <a href="/o-autorovi">O autorovi</a>
+        <a href="/kontakt">Kontakt</a>
+        <a href="#kosik" class="cart-link" aria-label="Košík">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-2.4 5.6L9 15l2.4-5.6L15 9z"/></svg>
+            Balíček metodiky
+          </span>
+          <h1>Metodika pro líné a dálkaře</h1>
+          <p class="lead">Balíček pro chvíle, kdy nemáte moc času, metodika vás nebaví nebo těm honosně pojmenovaným věcem zatím moc nerozumíte.</p>
+          <p class="support">Metodika není jen o metodách. Je to plnohodnotná část práce, která se hodnotí. Ukážeme si, co do ní patří, co tam naopak nepatří a jak si vlastní text obhájit.</p>
+          <div class="price-row">
+            <div class="price">499 Kč</div>
+            <div class="price-note">rychlý postup bez týdnů studia</div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#kosik">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+              Přidat do košíku
+            </a>
+            <a class="btn btn-secondary" href="#obsah">Zobrazit obsah</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-backdrop"></div>
+          <div class="visual-ring"></div>
+          <div class="visual-ring r2"></div>
+          <div class="doc-stack"><div class="doc d1"></div><div class="doc d2"></div><div class="doc d3"></div></div>
+
+          <div class="method-map">
+            <div class="connector c1"></div><div class="connector c2"></div><div class="connector c3"></div>
+            <article class="node topic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/></svg><h3>Téma</h3><p>z čeho práce vychází</p></article>
+            <article class="node problem"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><h3>Problém</h3><p>co vlastně řešíte</p></article>
+            <article class="node questions"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 1 1 5.8 1c-.7 1.5-2.5 1.6-2.8 3.5"/><path d="M12 17h.01"/></svg><h3>Otázky</h3><p>co se budete ptát</p></article>
+            <article class="node goal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m16 8 4-4M20 4v5M20 4h-5"/></svg><h3>Cíl</h3><p>kam má práce dojít</p></article>
+            <div class="center-node"><div><strong>Metodika</strong><span>všechno musí navazovat</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="audience-shell" id="obsah">
+      <article class="who-panel">
+        <h2>Pro koho je balíček?</h2>
+        <p>Přece pro líné a dálkaře :D. Přesněji pro každého, kdo chce metodiku napsat rychle, jednoduše a bez zbytečného akademického divadla.</p>
+        <ul class="who-list">
+          <li><span class="check">✓</span><span>Když nemáte moc času.</span></li>
+          <li><span class="check">✓</span><span>Když nechcete věnovat moc úsilí „něčemu jako je metodika“.</span></li>
+          <li><span class="check">✓</span><span>Když vás to vůbec nebaví.</span></li>
+          <li><span class="check">✓</span><span>Když metodickým věcem moc nerozumíte.</span></li>
+        </ul>
+      </article>
+
+      <div class="method-cards">
+        <article class="method-card"><svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3-3 3 2 5-7"/></svg><h3>Rychle a jednoduše</h3><p>Není potřeba studovat metodologii týdny. Stačí znát několik indicií, souvislostí a vidět příklady z různých oborů.</p></article>
+        <article class="method-card"><svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="M9 12h6"/></svg><h3>Co tam být nemá</h3><p>Často hledáme, co v metodice má být. Stejně důležité je vědět, co tam nepatří a čím si práci zbytečně komplikujeme.</p></article>
+        <article class="method-card"><svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><path d="m17 15 3 3-3 3"/></svg><h3>Nejen metody</h3><p>Říkáme sice metodika, ale není to jen výběr metod. Patří sem výzkumný problém, otázky, cíl, vzorek, sběr dat a obhajoba postupu.</p></article>
+        <article class="method-card"><svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-5"/><path d="M21 12a9 9 0 1 1-5.3-8.2"/><path d="M21 3v6h-6"/></svg><h3>Text, který si obhájíte</h3><p>Ukážu triky, co a jak uvádět, aby vlastní postup dával smysl a nebyl zbytečně napadnutelný.</p></article>
+      </div>
+    </section>
+
+    <section class="linkage-section">
+      <div class="linkage-head">
+        <h2>Spojitost, která v metodice rozhoduje</h2>
+        <p>Honosné názvy často zakrývají jednoduchou věc. Téma, problém, otázky a cíl musí držet pohromadě.</p>
+      </div>
+      <div class="flow-grid">
+        <article class="flow-card"><span class="num">1</span><h3>Téma</h3><p>Vymezíme, čeho se práce týká a z jaké oblasti vychází.</p></article>
+        <article class="flow-card"><span class="num">2</span><h3>Výzkumný problém</h3><p>Pojmenujeme, co vlastně nevíme, co řešíme nebo co potřebujeme zjistit.</p></article>
+        <article class="flow-card"><span class="num">3</span><h3>Výzkumné otázky</h3><p>Otázky převedou problém do podoby, se kterou se dá pracovat.</p></article>
+        <article class="flow-card"><span class="num">4</span><h3>Cíl práce</h3><p>Cíl musí odpovídat tomu, co ve výzkumu skutečně zjistíte.</p></article>
+      </div>
+    </section>
+
+    <section class="finish">
+      <article class="principle-panel"><h2>Metodika není doplněk práce</h2><p>Je to právoplatná a plnohodnotná část, která se hodnotí. Proto musí působit logicky, obhajitelně a navazovat na celé zadání práce. Balíček ukáže, jak toho dosáhnout bez zbytečné mlhy.</p></article>
+      <article class="cart-panel" id="kosik"><h2>Metodika pro líné a dálkaře</h2><p>Balíček pro rychlé, jednoduché a srozumitelné zvládnutí metodiky výzkumu bez týdnů studia.</p><a class="btn btn-primary" href="#">Přidat do košíku</a></article>
+    </section>
+
+    <footer><p>© VŠ efektivně. Praktické balíčky pro závěrečné práce a studium.</p></footer>
+  </main>
+</body>
+</html>

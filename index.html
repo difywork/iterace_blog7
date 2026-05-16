@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VŠ efektivně: balíčky pro vysokoškoláky, bakalářky, diplomky, metodiku, výzkum a obhajobu." />
+    <title>VŠ efektivně | Balíčky pro vysokoškoláky</title>
+    <script type="module" crossorigin src="/assets/index-BizB1wBQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index--hv9hz_f.css">
+  
+<style id="homecards-v2-css">
+  .homecards-grid-v2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+  }
+
+  .homecard-v2 {
+    min-height: 510px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(203, 213, 225, .86);
+    border-radius: 32px;
+    background:
+      radial-gradient(circle at 86% 12%, rgba(219, 234, 254, .72), transparent 13rem),
+      #ffffff;
+    box-shadow: 0 22px 58px rgba(15, 23, 42, .095);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+
+  .homecard-v2:hover {
+    transform: translateY(-3px);
+    border-color: rgba(147, 197, 253, .92);
+    box-shadow: 0 30px 78px rgba(15, 23, 42, .13);
+  }
+
+  .homecard-v2__image {
+    margin: 16px 16px 0;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #eef6ff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+  }
+
+  .homecard-v2__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .homecard-v2__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 28px 32px 30px;
+  }
+
+  .homecard-v2__kicker {
+    margin-bottom: 13px;
+    color: #155dfc;
+    font-size: .72rem;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .homecard-v2__title {
+    margin: 0;
+    color: #071326;
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(1.72rem, 2.1vw, 2.22rem);
+    line-height: 1.08;
+    font-weight: 650;
+    letter-spacing: -.045em;
+  }
+
+  .homecard-v2__text {
+    margin: 17px 0 0;
+    color: #475569;
+    font-size: 1.02rem;
+    line-height: 1.48rem;
+    font-weight: 420;
+  }
+
+  .homecard-v2__cta {
+    margin-top: auto;
+    padding-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #155dfc;
+    font-size: 1.05rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    width: fit-content;
+  }
+
+  .homecard-v2__cta:hover {
+    gap: 14px;
+  }
+
+  @media (max-width: 820px) {
+    .homecards-grid-v2 {
+      grid-template-columns: 1fr !important;
+      gap: 22px !important;
+    }
+
+    .homecard-v2 {
+      min-height: auto;
+      border-radius: 26px;
+    }
+
+    .homecard-v2__image {
+      height: 190px;
+      border-radius: 20px;
+    }
+
+    .homecard-v2__body {
+      padding: 24px 24px 26px;
+    }
+  }
+</style>
+
+
+<style id="vs-typography-polish-v1">
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    letter-spacing: -0.012em;
+  }
+
+  main p,
+  section p,
+  article p,
+  aside p,
+  .lead,
+  .support,
+  .homecard-v2__text {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: clamp(0.95rem, 0.98vw, 1.035rem) !important;
+    line-height: 1.43 !important;
+    letter-spacing: -0.018em !important;
+    font-weight: 400 !important;
+  }
+
+  main li,
+  section li,
+  article li,
+  aside li {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: clamp(0.95rem, 0.98vw, 1.03rem) !important;
+    line-height: 1.42 !important;
+    letter-spacing: -0.016em !important;
+  }
+
+  main h1,
+  main h2,
+  main h3,
+  section h1,
+  section h2,
+  section h3,
+  article h1,
+  article h2,
+  article h3 {
+    font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    letter-spacing: -0.048em;
+  }
+
+  .homecard-v2__title,
+  article h3 {
+    font-weight: 650 !important;
+    line-height: 1.08 !important;
+  }
+
+  .homecard-v2__text {
+    margin-top: 0.88rem !important;
+  }
+
+  .homecard-v2__body {
+    padding-top: 1.55rem !important;
+  }
+
+  @media (max-width: 680px) {
+    main p,
+    section p,
+    article p,
+    aside p,
+    .lead,
+    .support,
+    .homecard-v2__text {
+      font-size: 0.95rem !important;
+      line-height: 1.42 !important;
+    }
+  }
+</style>
+
+
+<style id="vs-detail-polish-v2">
+  .homecard-v2__image {
+    border-radius: 28px !important;
+    overflow: hidden !important;
+    clip-path: inset(0 round 28px) !important;
+    border: 1px solid rgba(191, 219, 254, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.96);
+  }
+
+  .homecard-v2__image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 28px !important;
+    clip-path: inset(0 round 28px) !important;
+  }
+
+  .vs-metric-card {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  .vs-metric-number {
+    font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", Inter, Arial, sans-serif !important;
+    font-size: clamp(1.8rem, 2.5vw, 2.4rem) !important;
+    line-height: 1.02 !important;
+    font-weight: 760 !important;
+    letter-spacing: -0.04em !important;
+    color: #071326 !important;
+  }
+
+  .vs-metric-label {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, Arial, sans-serif !important;
+    font-size: clamp(1rem, 1.05vw, 1.12rem) !important;
+    line-height: 1.36 !important;
+    font-weight: 430 !important;
+    letter-spacing: -0.018em !important;
+    color: #475569 !important;
+    max-width: 32ch;
+  }
+</style>
+
+
+<style id="vs-homecards-v7-fit">
+  .homecard-v2 {
+    border-radius: 34px !important;
+    overflow: hidden !important;
+  }
+
+  .homecard-v2__image {
+    margin: 12px 12px 0 !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    overflow: hidden !important;
+    border-radius: 28px !important;
+    clip-path: inset(0 round 28px) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .homecard-v2__image img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    border-radius: 28px !important;
+    clip-path: inset(0 round 28px) !important;
+  }
+
+  .homecard-v2__body {
+    padding: 24px 30px 28px !important;
+  }
+
+  @media (max-width: 820px) {
+    .homecard-v2 {
+      border-radius: 30px !important;
+    }
+
+    .homecard-v2__image {
+      margin: 10px 10px 0 !important;
+      border-radius: 24px !important;
+      clip-path: inset(0 round 24px) !important;
+    }
+
+    .homecard-v2__image img {
+      border-radius: 24px !important;
+      clip-path: inset(0 round 24px) !important;
+    }
+
+    .homecard-v2__body {
+      padding: 22px 22px 24px !important;
+    }
+  }
+</style>
+
+
+<style id="vs-lineheight-v8">
+  /* Jemnější microsofťácké řádkování v blocích na homepage */
+  .vs-metric-card {
+    gap: 10px !important;
+  }
+
+  .vs-metric-number {
+    line-height: 0.98 !important;
+  }
+
+  .vs-metric-label {
+    line-height: 1.24 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .homecard-v2__title {
+    line-height: 1.02 !important;
+  }
+
+  .homecard-v2__text {
+    line-height: 1.32 !important;
+    margin-top: 0.72rem !important;
+  }
+
+  #pro-koho article h3 {
+    line-height: 1.08 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  #pro-koho article p {
+    line-height: 1.42 !important;
+    letter-spacing: -0.018em !important;
+  }
+
+  @media (max-width: 820px) {
+    .vs-metric-label {
+      line-height: 1.22 !important;
+    }
+
+    .homecard-v2__text {
+      line-height: 1.28 !important;
+    }
+
+    #pro-koho article p {
+      line-height: 1.36 !important;
+    }
+  }
+</style>
+
+</head>
+  <body>
+    <div id="root"></div>
+  
+<script id="homecards-v2-script">
+(function () {
+  var cards = [
+    {
+      title: "Jak vlastně začít?",
+      text: "Dostaneš pořadí kroků. Co připravit, co napsat, co zkontrolovat a kdy se pustit do další části.",
+      image: "/home-card-start.png",
+      kicker: "Začátek",
+      href: "/balicky"
+    },
+    {
+      title: "Kdy a jak psát metodiku?",
+      text: "Uvidíš, co je cíl, metoda, výzkumná otázka, sběr dat, vzorek a jak to celé poskládat.",
+      image: "/home-card-metodika.png",
+      kicker: "Metodika",
+      href: "/balicky/metodika"
+    },
+    {
+      title: "Jak to udělat poctivě a bez podvodu?",
+      text: "Balíček práci nenapíše za tebe. Ukáže ti ale cestu, aby ses nemotal v kruhu.",
+      image: "/home-card-poctive.png",
+      kicker: "Poctivě",
+      href: "/balicky"
+    },
+    {
+      title: "Co když nesnáším statistiku?",
+      text: "Klidně ji nesnášej dál, ničemu to vadit nebude :)",
+      image: "/home-card-statistika.png",
+      kicker: "Statistika",
+      href: "/balicky/statistika"
+    }
+  ];
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char];
+    });
+  }
+
+  function renderCard(card) {
+    return [
+      '<article class="homecard-v2">',
+      '<div class="homecard-v2__image"><img src="' + escapeHtml(card.image) + '" alt="' + escapeHtml(card.title) + '" loading="lazy"></div>',
+      '<div class="homecard-v2__body">',
+      '<div class="homecard-v2__kicker">' + escapeHtml(card.kicker) + '</div>',
+      '<h3 class="homecard-v2__title">' + escapeHtml(card.title) + '</h3>',
+      '<p class="homecard-v2__text">' + escapeHtml(card.text) + '</p>',
+      '<a class="homecard-v2__cta" href="' + escapeHtml(card.href) + '">Chci postup <span aria-hidden="true">→</span></a>',
+      '</div>',
+      '</article>'
+    ].join("");
+  }
+
+  function findCardArticleByTitle(title) {
+    var headings = Array.from(document.querySelectorAll("h2,h3"));
+    var heading = headings.find(function (el) {
+      return el.textContent.trim() === title;
+    });
+    return heading ? heading.closest("article") : null;
+  }
+
+  function enhance() {
+    if (document.querySelector(".homecards-grid-v2")) return true;
+
+    var oldArticles = cards.map(function (card) {
+      return findCardArticleByTitle(card.title);
+    }).filter(Boolean);
+
+    if (oldArticles.length < 4) return false;
+
+    var grid = oldArticles[0].parentElement;
+    if (!grid) return false;
+
+    grid.className = "homecards-grid-v2";
+    grid.innerHTML = cards.map(renderCard).join("");
+    return true;
+  }
+
+  var attempts = 0;
+  var timer = setInterval(function () {
+    attempts += 1;
+    if (enhance() || attempts > 80) {
+      clearInterval(timer);
+    }
+  }, 75);
+
+  window.addEventListener("load", enhance);
+})();
+</script>
+
+
+
+
+</body>
+</html>
